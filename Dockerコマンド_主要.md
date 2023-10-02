@@ -39,8 +39,18 @@
 + `$ docker container inspect {container}`
 + `$ docker container logs -f {container}`
 
+#### 出力フォーマットの指定
++ `$ docker container ls --format='table {{.ID}}\t{{.Names}}\t{{.Ports}}'`
+
 ### コンテナの統計情報を確認
 + `$ docker container stats --no-stream`
+
+### コンテナの停止と起動
+| コマンド | 説明 |
+| :-- | :-- |
+| `$ docker container stop {container}` | SIGTERM -> 10秒後SIGKILL |
+| `$ docker container stop kill {container}` | 即SIGKILL |
+| `$ docker container start {container}` | 停止中のコンテナを起動 |
 
 
 
