@@ -60,6 +60,16 @@
 
 ### コンテナの破棄
 + コンテナ名を指定して破棄 `$ docker container rm {container}`
-+ 起動していないコンテナをすべて破棄 `$ docker container prune -f`
++ 起動していないコンテナをすべて破棄(確認なし) `$ docker container prune -f`
+
+### コンテナとホスト間のファイル転送
++ dockerの作法では, Dockerfile内部でのファイル転送以外は避ける.
++ `$ docker container cp {host:path/to/file} {container:path/to/file}`
++ `$ docker container cp {container:path/to/file} {container:path/to/file}`
+
+
+## イメージの扱い方
+
+
 
 
