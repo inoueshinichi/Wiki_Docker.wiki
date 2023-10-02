@@ -45,12 +45,21 @@
 ### コンテナの統計情報を確認
 + `$ docker container stats --no-stream`
 
-### コンテナの停止と起動
+### コンテナの停止・起動・再起動
 | コマンド | 説明 |
 | :-- | :-- |
 | `$ docker container stop {container}` | SIGTERM -> 10秒後SIGKILL |
 | `$ docker container stop kill {container}` | 即SIGKILL |
 | `$ docker container start {container}` | 停止中のコンテナを起動 |
+| `$ docker container restart {container}` | コンテナの再起動 |
 
+### 起動しているコンテナの全停止
+1. 起動中のすべてのコンテナIDを取得 `$ docker container ls -q`
+2. コンテナIDを指定して停止 `$ docker container stop ID1 ID2 ID3...`
++ 1+2 `$ docker container stop $(docker container ls -q)`
+
+### コンテナの破棄
++ コンテナ名を指定して破棄 `$ docker container rm {container}`
++ 起動していないコンテナをすべて破棄 `$ docker container prune -f`
 
 
