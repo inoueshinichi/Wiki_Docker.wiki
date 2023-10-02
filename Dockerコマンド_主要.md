@@ -24,3 +24,23 @@
 | `--network {network}` | コンテナが所属するネットワークを指定する. |
 | `--mount type=bind, source={host_directory}, target={container_directory} [, readonly]` | バインド機能を用いて指定のホストディレクトリとコンテナディレクトリを同期させる. |
 
+
+### 稼働済みコンテナでのコマンド発行
++ `$ docker container exec <option> {container} {command}`
+
+### バックグラウンドで稼働しているコンテナの端末に入る
++ `$ docker container attach {container}`
+
+### ホストコマンドの結果をコンテナ内にリダイレクト(パイプ)させる
++ `$ docker container exec {container} bash -c "{command} <option> {|,>,<,>&,<&} {target for result}"`
+
+### コンテナ情報の確認
++ `$ docker container ls -a`
++ `$ docker container inspect {container}`
++ `$ docker container logs -f {container}`
+
+### コンテナの統計情報を確認
++ `$ docker container stats --no-stream`
+
+
+
