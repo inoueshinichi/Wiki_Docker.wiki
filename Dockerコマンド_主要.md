@@ -21,4 +21,6 @@
 | `--rm` | コンテナを停止した際に消す. |
 | `-e {key}={value}` | 環境変数の設定 |
 | `--env-file {file_path}` | 環境変数を定義したファイルへのパスを指定して、環境変数を設定する. ※慣例的に`.env`というファイル名にする. |
+| `--network {network}` | コンテナが所属するネットワークを指定する. |
+| `--mount type=bind, source={host_directory}, target={container_directory} [, readonly] | バインド機能を用いて指定のホストディレクトリとコンテナディレクトリを同期させる. |
 
