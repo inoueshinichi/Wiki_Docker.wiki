@@ -10,7 +10,7 @@
 ### イメージからのコンテナ起動
 + `$ docker container run <option> {image:tag} {command}`
 
-#### <option>
+#### コンテナ<option>
 | Option | 説明 |
 | :-- | :-- |
 | `--name {container_name}` | コンテナ名を指定 |
@@ -74,7 +74,30 @@
 + C(300) = A(100) + B(200)
 
 ### イメージ階層の確認
-+ `$ docker image history
++ `$ docker image history {image:tag}`
+
+### イメージの検索
++ `$ docker search <option> {keyword}`
+
+#### イメージ<option>
+| Option | 説明 |
+| :-- | :-- |
+| `--no-trunc` | |
+| `--filter, -f "{key}={value}" | 検索時のフィルタリング. e.g. `-f "is-official=true"` |
+
+
+### DockerHubのレジストリタグ一覧を取得
++ `$ curl -s https://registory.hub.docker.com/[account]/repositories/[account]/tags | jq '.[].name'`
+
+### DockerHubのレジストリからイメージのダウンロード
++ `$ docker pull {image:tag}`
+
+### ローカルになるイメージの確認
++ `$ docker image ls`
++ `$ docker image inspect {image:tag}`
+
+### イメージを削除(コンテナが存在しないこと)
+
 
 
 
