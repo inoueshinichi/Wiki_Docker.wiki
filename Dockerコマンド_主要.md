@@ -99,6 +99,20 @@
 ### イメージを削除(コンテナが存在しないこと)
 + コンテナが存在している(停止中含む)と消せない `$ docker image rm {image:tag}`
 + コンテナで参照されていないすべてのイメージを削除する `$ docker image prune -a`
++ ディスクスペース確保のため以外の全削除の実行はやめたほうがいい.
+
+### コンテナのイメージ化(固める)
+1. `$ docker container stop {container}`
+2. `$ docker container commit {container} {image:tag}`
++ 基本的にdockerの作法ではイメージはDockerfileから作成するので、この操作は行わない.
+
+### イメージにタグをつける
++ `$ docker image tag {before_name} {after_name}`
++ DockerHubのレジストリに登録を行う場合, {ユーザー名/イメージ名:タグ名}にする必要がある.
++ DockerHubにログインしているユーザーでなければ、権限エラーで登録に失敗する.
++ タグ名を指定しない場合、latestになる.
++ latestが最新イメージとは限らないので, タグ名は必ずつける.
+
 
 
 
