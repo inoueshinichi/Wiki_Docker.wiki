@@ -113,6 +113,16 @@
 + タグ名を指定しない場合、latestになる.
 + latestが最新イメージとは限らないので, タグ名は必ずつける.
 
+### DockerHubレジストリへの登録
+1. `$ docker login`
+2. `$ docker image push {image:tag}`
+
+### 端末で何もしないコマンド
++ `$ tail -f /dev/null`
++ コンテナを起動する際のコマンドとして使用することで、コンテナが自動で落ちるのを防ぐ手段として有効.
++ `$ docker container run --name {container} -d -p {head_port}:{tail_port} {image:tag} tail -f /dev/null`
+
+
 
 
 
