@@ -83,7 +83,7 @@
 | Option | 説明 |
 | :-- | :-- |
 | `--no-trunc` | |
-| `--filter, -f "{key}={value}" | 検索時のフィルタリング. e.g. `-f "is-official=true"` |
+| `--filter, -f "{key}={value}"` | 検索時のフィルタリング. e.g. `-f "is-official=true"` |
 
 
 ### DockerHubのレジストリタグ一覧を取得
