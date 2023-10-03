@@ -183,8 +183,24 @@
 
 ### Bindによるデータ永続化
 + Dockerホストの指定ディレクトリをコンテナファイルシステムにマウントする.
++ docker container run のオプション
++ `--mount type=bind, source={host_directory}, target={container_directory} [, readonly]`
++ `{container_directory}`が存在しない場合、自動生成される.
 
+### Volumeによるデータ永続化
++ ユーザーがホスト側でデータを操作しないデータベースなどの用途に適している.
++ はじめにコンテナ用Volume(名前空間)をホスト側で生成(構成)する.
++ イメージの設定でコンテナがVolumeを利用できるように設定する.
++ Volumeを指定しない場合, 「Volume名がIDのものを新規作成して、それをマウントする」という挙動をするので、毎回コンテナ起動時に異なるVolumeが作成されるので、必ず明示的にVolume名を指定すべき.
++ `$ docker volume create {volume}`
++ `$ docker volume stop {volume}`
++ `$ docker volume ls`
++ `$ docker volume inspect {volume}`
++ `$ docker volume rm {volume}`
++ `$ docker volume prune [-f]`
 
+#### コンテナ起動時のVolume指定オプション
++ `--mount type={volume}, target={container_directory}`
 
 
 
