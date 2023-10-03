@@ -139,4 +139,52 @@
 + 基本的にbridge(デフォルト)は使用しない.
 + コンテナのホスト名の解決は、各コンテナ自身にDNSが用意されているので、コンテナは自分自身に対して名前解決をリクエストする.(内部ではホストPCの名前解決を経由する)
 
+### ネットワークの確認
++ `$ docker network ls`
+
+### ポートの確認
++ `$ docker container port {container}`
+
+### ネットワークの作成
++ `$ docker network create {network}`
+
+### ネットワークの詳細確認
++ `$ docker network inspect {network}`
+
+### ネットワークの削除
++ `$ docker network rm {network}`
+
+### 使用されていないすべてのネットワークを削除
++ `$ docker network prune -f`
+
+### 動的にネットワークへの接続を変更する
++ `$ docker network connect {network} {container}`
++ `$ docker network disconnect {network} {container}`
+
+### コンテナのDNSサーバー設定の確認
++ `$ docker container exec {container} cat /etc/resolv.conf`
++ 他コンテナの名前解決(ホスト名)
++ `$ docker container exec {container} nslookup {container that you want to resolve} 127.0.0.1`
+
+## コンテナのデータ永続化
++ イメージから展開されたコンテナに加えられた変更は、コンテナが破棄されると失われる(データの揮発性).
++ ロギングによる指定ファイルへの書き込みは、標準出力(stdout)と標準エラー出力(stderr).
++ 本番環境(本番Dockerホスト)でコンテナを稼働させた際に、発生したバグの原因究明と確認が大変そう.(Dockerを使わないともっと大変)
+
+### 標準の出力させたログの確認
++ `$ docker container logs {container}`
++ コンテナは、Dockerホストの`/var/lib/docker/container/{container-ID}/{container-ID}-json.log`に保存される.
+
+## データの永続化方法
+1. そもそも大事なデータの管理にコンテナを使用しない. (DBだけ、普通のVMを使う)
+2. コンテナとして動くOSが外部ストレージ(NFS, Samba, iSCSI)上に直接データを配置する.
+3. Dockerの永続化手法(BindまたはVolume)を使用する.
++ 大規模で複雑な構成は, 1または2を推奨.
+
+### Bindによるデータ永続化
++ Dockerホストの指定ディレクトリをコンテナファイルシステムにマウントする.
+
+
+
+
 
