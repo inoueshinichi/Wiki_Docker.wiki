@@ -97,7 +97,8 @@
 + `$ docker image inspect {image:tag}`
 
 ### イメージを削除(コンテナが存在しないこと)
-
++ コンテナが存在している(停止中含む)と消せない `$ docker image rm {image:tag}`
++ コンテナで参照されていないすべてのイメージを削除する `$ docker image prune -a`
 
 
 
