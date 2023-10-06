@@ -51,3 +51,17 @@
 ## Dockerfile内で使用できるコマンド一覧
 | コマンド | 説明 |
 | :-- | :-- |
+| `FROM {image} [as builder]` | 利用するイメージの宣言 |
+| `LABEL {e.g. e-mail}` | イメージに追加する表示情報 |
+| `RUN {command}` | 発行するコマンド |
+| `COPY [--from {other_container}] {path_in_host}:{path_in_container}` | ホストorコンテナから対象コンテナへのファイルのコピー |
+| `ENV {key}={value} | 環境変数のデフォルト値の設定. run時にオプションで上書き可能. |
+| `CMD ["command", "arg1", "arg2", ...]` | コンテナを起動したときに発行されるデフォルトのコマンド. run時に上書き可能. |
+| `VOLUME {container/path/to}` | ボリュームを作成してマウント. 新規にVolumeが作成される. |
+| `EXPORSE {port}` | 外部公開するポートの宣言. run時に`-p`オプションでポートフォワーディングを指定しないと、コンテナのポートへ転送されないので注意. |
+| `USER {user}` | コンテナで使用するユーザーを指定. コンテナは閉じられた環境なのでrootにしてプロセスを実行することが多い. |
+| `ENTRYPOINT ["command", "arg1", "arg2", ...]` | CMDと同じくコンテナ起動時の起動コマンドを指定する. run時の上書きコマンドがENTRYPOINTのオプション扱いになり, ランタイムの起動コマンドの変更を抑制する. 使いづらいので基本使わない. |
+| `ADD {path/to/*.tar,*.tar.gz(tgz)} {container/path/to}` | コンテナの指定パスに圧縮ファイルをコピーして展開する. zipファイルは不可. |
+| STOPSIGNAL {signal}` | コンテナ停止時に使用するシグナルを指定する. |
+
+
