@@ -55,7 +55,7 @@
 | `LABEL {e.g. e-mail}` | イメージに追加する表示情報 |
 | `RUN {command}` | 発行するコマンド |
 | `COPY [--from {other_container}] {path_in_host}:{path_in_container}` | ホストorコンテナから対象コンテナへのファイルのコピー |
-| `ENV {key}={value} | 環境変数のデフォルト値の設定. run時にオプションで上書き可能. |
+| `ENV {key}={value}` | 環境変数のデフォルト値の設定. run時にオプションで上書き可能. |
 | `CMD ["command", "arg1", "arg2", ...]` | コンテナを起動したときに発行されるデフォルトのコマンド. run時に上書き可能. |
 | `VOLUME {container/path/to}` | ボリュームを作成してマウント. 新規にVolumeが作成される. |
 | `EXPORSE {port}` | 外部公開するポートの宣言. run時に`-p`オプションでポートフォワーディングを指定しないと、コンテナのポートへ転送されないので注意. |
